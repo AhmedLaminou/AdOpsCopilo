@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adops-copilot"
+version = "0.1.0"
+description = "AI command center and MCP server for performance marketing decisions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "AhmedLaminou", email = "ahmedlaminouamadou@gmail.com" }
+]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.7.0",
+  "mcp>=1.9.0",
+]
+
+[project.optional-dependencies]
+ai = ["openai>=1.50.0"]
+dev = ["pytest>=8.2.0", "httpx>=0.27.0"]
+
+[project.scripts]
+adops-copilot-api = "adops_copilot.api.main:main"
+adops-copilot-mcp = "adops_copilot_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["adops_copilot", "adops_copilot_mcp"]
